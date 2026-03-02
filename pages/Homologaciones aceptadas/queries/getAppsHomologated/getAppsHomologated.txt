@@ -1,0 +1,53 @@
+SELECT 
+    a.id,
+    a.name AS title,
+    a.post_brief_description AS description,
+    CONCAT('192.168.0.13:9000/storage/', f.url) AS file_url,
+    a.email AS email,
+    a.support_email AS email_support,
+    a.url_application,
+    a.redirect_url_post_install,
+    a.category_id,
+    a.webhook_store_application,
+    a.webhook_customer_application,
+    a.webhook_customer_request_application,
+    a.post_display_name,
+    a.url_config,
+    a.url_privacy_policy,
+    a.url_handle,
+    a.display_admin_name,
+		a.show_in_store_admin,
+    a.type_price_id,
+    a.price_value,
+    a.support_url,
+    c.name AS category,
+    h.state,
+    h.created_at,
+    r.name AS name_referrer,
+
+    COALESCE(
+        JSON_ARRAYAGG(s.name),
+        JSON_ARRAY()
+    ) AS permissions
+
+FROM application a
+
+LEFT JOIN file f ON f.id = a.file_icon_id
+LEFT JOIN category c ON c.id = a.category_id
+LEFT JOIN referrer r ON r.id = a.referrer_id
+
+INNER JOIN homologation h 
+    ON h.id = (
+        SELECT h2.id
+        FROM homologation h2
+        WHERE h2.app_id = a.id
+        ORDER BY h2.created_at DESC
+        LIMIT 1
+    )
+
+LEFT JOIN app_scopes aps ON aps.app_id = a.id
+LEFT JOIN scopes s ON s.id = aps.scope_id
+
+WHERE h.state = 2
+
+GROUP BY a.id;

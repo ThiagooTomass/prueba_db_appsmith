@@ -1,0 +1,11 @@
+UPDATE homologation
+SET state = {{ select_state.selectedOptionValue }}
+WHERE id = (
+    SELECT id FROM (
+        SELECT h.id
+        FROM homologation h
+        WHERE h.app_id = {{ Table1.selectedRow.id }}
+        ORDER BY h.created_at DESC
+        LIMIT 1
+    ) AS temp
+);
