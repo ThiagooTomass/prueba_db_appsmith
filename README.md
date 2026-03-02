@@ -1,11 +1,13 @@
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/appsmith_logo_primary.png)
+Guia para leavantar appsmith con esa info.
 
-This app is built using Appsmith. Turn any datasource into an internal app in minutes. Appsmith lets you drag-and-drop components to build dashboards, write logic with JavaScript objects and connect to any API, database or GraphQL source.
+1) ejecuta el docker compose.
 
-![](https://raw.githubusercontent.com/appsmithorg/appsmith/release/static/images/integrations.png)
+2) Le das a create new app (el boton naranja) y import via git repository.
+       <img width="1907" height="989" alt="image" src="https://github.com/user-attachments/assets/d19560e8-99f8-4d32-b8b3-012f98f78bb4" />
+       
+3) Seguis los paso que te indican para que pueda importar.
 
-### [Github](https://github.com/appsmithorg/appsmith) • [Docs](https://docs.appsmith.com/?utm_source=github&utm_medium=social&utm_content=appsmith_docs&utm_campaign=null&utm_term=appsmith_docs) • [Community](https://community.appsmith.com/) • [Tutorials](https://github.com/appsmithorg/appsmith/tree/update/readme#tutorials) • [Youtube](https://www.youtube.com/appsmith) • [Discord](https://discord.gg/rBTTVJp)
-
-##### You can visit the application using the below link
-
-###### [![](https://assets.appsmith.com/git-sync/Buttons.svg) ](http://localhost/applications/699dd4a595bae502ae67d587/pages/699dd4a595bae502ae67d589) [![](https://assets.appsmith.com/git-sync/Buttons2.svg)](http://localhost/applications/699dd4a595bae502ae67d587/pages/699dd4a595bae502ae67d589/edit)
+4) Una vez importada la app le das a editar y selecciona datasources abajo a la izquierda.
+      <img width="1916" height="994" alt="image" src="https://github.com/user-attachments/assets/90f2a27d-a7dd-42f8-9e4c-291ad997778b" />
+6) Completas los datos de la db y listo.
+      <img width="1916" height="994" alt="image" src="https://github.com/user-attachments/assets/0bd15af9-1d37-4bc3-bc33-ecdb6dfc6058" />
